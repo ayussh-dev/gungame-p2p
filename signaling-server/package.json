@@ -1,0 +1,12 @@
+{
+  "name": "gungame-signaling",
+  "version": "1.0.0",
+  "description": "Minimal WebRTC signaling server for GunGame P2P",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  }
+}

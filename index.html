@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>GunGame P2P</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="particles-bg"></div>
+
+  <!-- Lobby Screen -->
+  <div id="lobby-screen" class="screen active">
+    <div class="lobby-container">
+      <div class="logo">
+        <span class="logo-icon">🎯</span>
+        <h1>GunGame P2P</h1>
+      </div>
+      <p class="tagline">Browser P2P Tactical Shooter • No Server • No Install</p>
+
+      <div class="form-group">
+        <label for="player-name">Your Name</label>
+        <input type="text" id="player-name" placeholder="Player" maxlength="16" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="room-code">Room Code</label>
+        <div class="room-input-group">
+          <input type="text" id="room-code" placeholder="auto" maxlength="12" autocomplete="off">
+          <button id="generate-room" class="btn-icon" title="Generate random room">🎲</button>
+        </div>
+        <p class="hint">Share the room code with friends. Leave empty for random.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Signaling Server</label>
+        <select id="signaling-select">
+          <option value="wss://your-signaling-server.railway.app">Production (Railway)</option>
+          <option value="ws://localhost:3001">Local Development</option>
+        </select>
+      </div>
+
+      <button id="join-btn" class="btn btn-primary btn-lg">
+        <span class="btn-text">Join Game</span>
+        <span class="btn-loader hidden">🔄</span>
+      </button>
+
+      <div class="lobby-footer">
+        <p>🎮 <strong>Controls:</strong> WASD Move • Mouse Aim • Click/LMB Shoot • Space Dash</p>
+        <p>📱 <strong>Mobile:</strong> Left joystick move • Right tap aim/shoot</p>
+        <p class="muted">Weapon progression: Pistol → SMG → Rifle → Sniper → Shotgun → 🔪 Golden Knife</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connecting Screen -->
+  <div id="connecting-screen" class="screen">
+    <div class="connecting-container">
+      <div class="spinner"></div>
+      <h2>Connecting to Peers...</h2>
+      <p id="connecting-status">Establishing WebRTC connections</p>
+      <div class="peer-list" id="peer-list"></div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="health-bar">
+          <div class="health-fill" id="health-fill"></div>
+          <span class="health-text" id="health-text">100</span>
+        </div>
+        <div class="ammo-display">
+          <span id="ammo-current">30</span> / <span id="ammo-reserve">90</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="weapon-display" id="weapon-display">
+          <span class="weapon-icon" id="weapon-icon">🔫</span>
+          <span class="weapon-name" id="weapon-name">PISTOL</span>
+          <span class="weapon-level" id="weapon-level">LVL 1/6</span>
+        </div>
+        <div class="kill-feed" id="kill-feed"></div>
+      </div>
+
+      <div class="hud-right">
+        <div class="leaderboard" id="leaderboard">
+          <div class="leaderboard-header">SCOREBOARD</div>
+          <div class="leaderboard-entries" id="leaderboard-entries"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls" class="hidden">
+      <div class="joystick" id="move-joystick">
+        <div class="joystick-knob"></div>
+      </div>
+      <div class="joystick" id="aim-joystick">
+        <div class="joystick-knob"></div>
+      </div>
+      <button class="btn-action" id="shoot-btn">🔫</button>
+      <button class="btn-action" id="dash-btn">⚡</button>
+    </div>
+
+    <!-- Crosshair (desktop) -->
+    <div id="crosshair" class="crosshair">
+      <div class="crosshair-gap"></div>
+      <div class="crosshair-h"></div>
+      <div class="crosshair-v"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-container">
+      <h1 id="gameover-title">GAME OVER</h1>
+      <div class="final-standings" id="final-standings"></div>
+      <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+      <button id="back-lobby-btn" class="btn btn-secondary">Back to Lobby</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
