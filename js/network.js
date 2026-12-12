@@ -1,7 +1,7 @@
 // GunGame P2P - WebRTC Mesh Networking
 
 const SIGNALING_URL = new URLSearchParams(window.location.search).get('signal') ||
-  (location.protocol === 'https:' ? 'wss://your-signaling-server.railway.app' : 'ws://localhost:3001');
+  (location.protocol === 'https:' ? 'wss://gungame-signaling.onrender.com' : 'ws://localhost:3001');
 
 const ICE_SERVERS = {
   iceServers: [
